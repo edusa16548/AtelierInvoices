@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mini ERP de Cuentas por Pagar - Plan MVP</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin:40px;
+    background:#f5f7fb;
+    color:#333;
+}
+
+h1{
+    color:#1a3d7c;
+}
+
+h2{
+    color:#1a3d7c;
+    border-bottom:2px solid #ddd;
+    padding-bottom:5px;
+}
+
+.section{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+ul{
+    line-height:1.7;
+}
+
+code{
+    background:#eee;
+    padding:4px 6px;
+    border-radius:4px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th, td{
+    padding:10px;
+    text-align:left;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    font-size:14px;
+    color:#777;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>Mini ERP de Cuentas por Pagar</h1>
+<p><strong>Plan MVP de 30 días</strong></p>
+<p>Sistema inteligente para extraer, validar y gestionar facturas automáticamente.</p>
+</div>
+
+
+<div class="section">
+<h2>Visión del Producto</h2>
+
+<p>Crear un sistema simple y potente que permita a empresas y contadores:</p>
+
+<ul>
+<li>Subir facturas automáticamente</li>
+<li>Extraer proveedor, total y fecha de vencimiento usando IA</li>
+<li>Gestionar aprobación de facturas</li>
+<li>Registrar pagos</li>
+<li>Generar asientos contables automáticos</li>
+<li>Ver dashboard financiero en tiempo real</li>
+</ul>
+
+<p>Objetivo final: convertirlo en un SaaS internacional para contadores y empresas pequeñas.</p>
+
+</div>
+
+
+<div class="section">
+<h2>Arquitectura Tecnológica MVP</h2>
+
+<ul>
+<li><strong>Frontend:</strong> Next.js o dashboard low-code</li>
+<li><strong>Backend:</strong> API con FastAPI</li>
+<li><strong>Base de datos:</strong> PostgreSQL</li>
+<li><strong>Procesamiento IA:</strong> OCR + modelo de extracción de facturas</li>
+<li><strong>Almacenamiento archivos:</strong> almacenamiento en nube</li>
+<li><strong>Autenticación:</strong> JWT</li>
+</ul>
+
+</div>
+
+
+<div class="section">
+<h2>Estructura Base de Datos</h2>
+
+<table>
+
+<tr>
+<th>Tabla</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td>empresas</td>
+<td>Empresas registradas en el sistema</td>
+</tr>
+
+<tr>
+<td>usuarios</td>
+<td>Usuarios con roles (admin, contabilidad, aprobador)</td>
+</tr>
+
+<tr>
+<td>proveedores</td>
+<td>Lista de proveedores</td>
+</tr>
+
+<tr>
+<td>facturas</td>
+<td>Información principal de la factura</td>
+</tr>
+
+<tr>
+<td>articulos_factura</td>
+<td>Detalle de líneas de factura</td>
+</tr>
+
+<tr>
+<td>pagos</td>
+<td>Registro de pagos realizados</td>
+</tr>
+
+<tr>
+<td>asientos</td>
+<td>Asientos contables generados</td>
+</tr>
+
+<tr>
+<td>movimientos_asiento</td>
+<td>Débitos y créditos de cada asiento</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<div class="section">
+<h2>Flujo del Sistema</h2>
+
+<ol>
+<li>Usuario sube una factura (PDF o imagen)</li>
+<li>El sistema extrae datos automáticamente</li>
+<li>Se valida contablemente</li>
+<li>Factura queda en estado <code>pendiente</code></li>
+<li>Usuario revisa y aprueba</li>
+<li>El sistema genera asiento contable</li>
+<li>Cuando se paga → estado cambia a <code>pagada</code></li>
+</ol>
+
+</div>
+
+
+<div class="section">
+<h2>Estados de Factura</h2>
+
+<ul>
+<li>Pendiente</li>
+<li>Validada</li>
+<li>Aprobada</li>
+<li>Pagada</li>
+<li>Rechazada</li>
+</ul>
+
+</div>
+
+
+<div class="section">
+<h2>Dashboard Financiero</h2>
+
+<ul>
+<li>Total pendiente de pago</li>
+<li>Facturas vencidas</li>
+<li>Próximos vencimientos</li>
+<li>Gasto mensual</li>
+<li>Top proveedores</li>
+</ul>
+
+</div>
+
+
+<div class="section">
+<h2>Roadmap de Desarrollo (30 días)</h2>
+
+<h3>Semana 1</h3>
+<ul>
+<li>Diseño base de datos</li>
+<li>Autenticación de usuarios</li>
+<li>Panel básico</li>
+</ul>
+
+<h3>Semana 2</h3>
+<ul>
+<li>Subida de facturas</li>
+<li>Extracción automática de datos</li>
+<li>Guardado en base de datos</li>
+</ul>
+
+<h3>Semana 3</h3>
+<ul>
+<li>Flujo de aprobación</li>
+<li>Generación de asientos contables</li>
+</ul>
+
+<h3>Semana 4</h3>
+<ul>
+<li>Dashboard financiero</li>
+<li>Exportación Excel</li>
+<li>Pruebas reales</li>
+</ul>
+
+</div>
+
+
+<div class="section">
+<h2>Modelo de Negocio SaaS</h2>
+
+<table>
+
+<tr>
+<th>Plan</th>
+<th>Facturas / mes</th>
+<th>Precio</th>
+</tr>
+
+<tr>
+<td>Starter</td>
+<td>300</td>
+<td>$29 / mes</td>
+</tr>
+
+<tr>
+<td>Pro</td>
+<td>1500</td>
+<td>$99 / mes</td>
+</tr>
+
+<tr>
+<td>Contador</td>
+<td>Múltiples empresas</td>
+<td>$199 / mes</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<div class="section">
+<h2>Mercado Objetivo</h2>
+
+<ul>
+<li>Empresas pequeñas y medianas</li>
+<li>Firmas contables</li>
+<li>Contadores independientes</li>
+</ul>
+
+</div>
+
+
+<div class="footer">
+Mini ERP de Cuentas por Pagar – MVP Plan
+</div>
+
+</body>
+</html>
